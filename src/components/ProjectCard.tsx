@@ -30,6 +30,12 @@ export function ProjectCard({ project }: { project: Project }) {
         </header>
         <p className="project-desc">{project.description}</p>
         <div className="project-links">
+          {project.liveUrl && (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+              Live app
+              <Arrow />
+            </a>
+          )}
           <a
             href={project.url}
             {...(project.internal

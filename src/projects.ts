@@ -18,6 +18,8 @@ export interface Project {
   image?: string;
   /** When true, open in the same tab (portfolio case study pages). */
   internal?: boolean;
+  /** Optional live app URL when the main url is a case study. */
+  liveUrl?: string;
 }
 
 export const projects: Project[] = [
@@ -28,7 +30,8 @@ export const projects: Project[] = [
       "Independent SQL rebuild of EPA EJScreen 2.3 indexes, percentiles, and indicators from archived public tables. Matches Tier 1 indexes, ACS demographics, lead paint, ozone, NO2, PM2.5, toxic air, and UST. Remaining vintage gaps are disclosed on the case study. Not affiliated with EPA.",
     url: "/ejscreen",
     preview: "ejscreen",
-    internal: true
+    internal: true,
+    liveUrl: "https://ejscreen-k0nyiyamz-p0rtsides-projects.vercel.app/"
   },
   {
     title: "Forest Clearing & Permit Map",

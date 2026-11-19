@@ -74,6 +74,16 @@ export function EJScreenCaseStudy() {
             An independent reconstruction of EPA EJScreen version 2.3 demographic indexes,
             percentiles, and environmental indicators from archived public tables.
           </p>
+          <div className="project-links case-links">
+            <a
+              href="https://ejscreen-k0nyiyamz-p0rtsides-projects.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open the SQL app
+              <Arrow />
+            </a>
+          </div>
         </header>
 
         <aside className="disclaimer-banner" role="note">

@@ -335,6 +335,12 @@ a {
   max-width: 32rem;
 }
 
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.35rem;
+}
+
 .project-links a {
   display: inline-flex;
   align-items: center;
@@ -348,6 +354,10 @@ a {
 
 .project-links a:hover {
   gap: 0.65rem;
+}
+
+.case-links {
+  margin-top: 1.25rem;
 }
 
 /* --- Interactive project previews --- */
