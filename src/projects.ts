@@ -5,7 +5,9 @@ export type PreviewId =
   | "deforestation"
   | "filerrank"
   | "ripple"
-  | "ejscreen";
+  | "ejscreen"
+  | "congress"
+  | "throne";
 
 export interface Project {
   title: string;
@@ -56,6 +58,15 @@ export const projects: Project[] = [
     image: "/projects/ripple.png"
   },
   {
+    title: "Congressional Stock-Legislation Timing",
+    subtitle: "Government transparency tool",
+    description:
+      "Maps congressional stock disclosures to legislation votes. Surfaces timing signals when members trade tickers linked to a bill before the roll call, with party-split stats and bill-to-sector mapping. Timing overlaps only, not proof of insider trading.",
+    url: "https://congressional-stock-purchase-tracke.vercel.app/",
+    preview: "congress",
+    image: "/projects/congress.png"
+  },
+  {
     title: "Globe of Earthquakes",
     subtitle: "Interactive data visualization",
     description:
@@ -80,6 +91,15 @@ export const projects: Project[] = [
     url: "https://toes-down-deployed.vercel.app/",
     preview: "toes-down",
     image: "/projects/toes-down.png"
+  },
+  {
+    title: "THRONE",
+    subtitle: "Angel ARG",
+    description:
+      "A biblically accurate angel ARG web game. Drag the text to move through it.",
+    url: "https://throne-delta.vercel.app/",
+    preview: "throne",
+    image: "/projects/throne.png"
   }
 ];
 
@@ -88,9 +108,13 @@ export const skills = [
   "TypeScript",
   "Python",
   "SQL",
+  "PyTorch",
   "React",
+  "Next.js",
   "Node.js",
   "Three.js",
+  "Canvas",
+  "Leaflet",
   "Earth Engine",
   "Data Viz",
   "Vercel",
