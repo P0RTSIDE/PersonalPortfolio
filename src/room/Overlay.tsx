@@ -89,10 +89,22 @@ export function Overlay({
               </li>
             ))}
             {projects
-              .filter((project) => !HOTSPOTS.some((hotspot) => hotspot.url === project.url))
+              .filter(
+                (project) =>
+                  !HOTSPOTS.some(
+                    (hotspot) =>
+                      hotspot.url === project.url ||
+                      (project.liveUrl !== undefined && hotspot.url === project.liveUrl)
+                  )
+              )
               .map((project) => (
                 <li key={project.url}>
-                  <a href={project.url} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={project.liveUrl ?? project.url}
+                    {...(project.internal && !project.liveUrl
+                      ? {}
+                      : { target: "_blank", rel: "noopener noreferrer" })}
+                  >
                     {project.title}
                   </a>
                   <span>{project.description}</span>
@@ -125,7 +137,13 @@ export function Overlay({
                 Close
               </button>
               {(() => {
-                const project = allProjects.find((item) => item.url && item.url === selected.url);
+                const project = allProjects.find(
+                  (item) =>
+                    (item.url && item.url === selected.url) ||
+                    (item.liveUrl && item.liveUrl === selected.url)
+                );
+                const openUrl = project?.liveUrl ?? selected.url;
+                const sameTab = Boolean(project?.internal && openUrl === project.url);
                 return (
                   <>
                     {project && (
@@ -136,14 +154,20 @@ export function Overlay({
                     <h2 id="room-card-title">{project?.title ?? selected.label}</h2>
                     {project && <p className="room-card-sub">{project.subtitle}</p>}
                     <p>{project?.description ?? selected.description}</p>
+                    {openUrl && (
+                      <a
+                        href={openUrl}
+                        {...(sameTab ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                      >
+                        Open project
+                      </a>
+                    )}
+                    {project?.internal && project.liveUrl && project.url !== openUrl && (
+                      <a href={project.url}>Case study</a>
+                    )}
                   </>
                 );
               })()}
-              {selected.url && (
-                <a href={selected.url} target="_blank" rel="noopener noreferrer">
-                  Open project
-                </a>
-              )}
             </motion.article>
           </motion.div>
         )}

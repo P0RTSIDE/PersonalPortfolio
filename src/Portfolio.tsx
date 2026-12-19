@@ -2,10 +2,6 @@ import { HeroBackground } from "./components/HeroBackground";
 import { ProjectCard } from "./components/ProjectCard";
 import { projects } from "./projects";
 
-const published = projects.filter(
-  (project) => project.url !== "https://congressional-stock-purchase-tracke.vercel.app/"
-);
-
 const skills = [
   "JavaScript",
   "TypeScript",
@@ -86,7 +82,7 @@ export function Portfolio({ onSwitch }: { onSwitch: () => void }) {
         <section id="projects" className="section">
           <h2>Projects</h2>
           <div className="project-list">
-            {published.map((project) => (
+            {projects.map((project) => (
               <ProjectCard key={project.url} project={project} />
             ))}
           </div>

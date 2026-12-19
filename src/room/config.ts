@@ -128,6 +128,14 @@ export const HOTSPOTS: Hotspot[] = [
     description: "Satellite vegetation loss in southern Pará, checked against public mining permits."
   },
   {
+    id: "ejscreen",
+    label: "EJScreen Rebuilt in SQL",
+    meshNames: ["Cube070", "Cube070_1"],
+    url: "https://ejscreen-k0nyiyamz-p0rtsides-projects.vercel.app/",
+    description:
+      "Independent SQL rebuild of EPA EJScreen 2.3 indexes and indicators from archived public tables. Not affiliated with EPA."
+  },
+  {
     id: "ripple",
     label: "Ripple",
     meshNames: ["Cube001", "Cube002", "Cube003"],
