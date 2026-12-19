@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useProgress } from "@react-three/drei";
 import { ProjectPreview } from "../components/previews";
-import { projects as allProjects } from "../projects";
+import { projectHref, projects as allProjects } from "../projects";
 import type { Hotspot } from "./config";
 import { HOTSPOTS } from "./config";
 import type { Project } from "../projects";
@@ -94,16 +94,17 @@ export function Overlay({
                   !HOTSPOTS.some(
                     (hotspot) =>
                       hotspot.url === project.url ||
+                      hotspot.url === project.githubUrl ||
                       (project.liveUrl !== undefined && hotspot.url === project.liveUrl)
                   )
               )
               .map((project) => (
                 <li key={project.url}>
                   <a
-                    href={project.liveUrl ?? project.url}
-                    {...(project.internal && !project.liveUrl
-                      ? {}
-                      : { target: "_blank", rel: "noopener noreferrer" })}
+                    href={projectHref(project)}
+                    {...(projectHref(project).startsWith("http")
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
                   >
                     {project.title}
                   </a>
@@ -140,10 +141,11 @@ export function Overlay({
                 const project = allProjects.find(
                   (item) =>
                     (item.url && item.url === selected.url) ||
-                    (item.liveUrl && item.liveUrl === selected.url)
+                    (item.liveUrl && item.liveUrl === selected.url) ||
+                    item.githubUrl === selected.url
                 );
-                const openUrl = project?.liveUrl ?? selected.url;
-                const sameTab = Boolean(project?.internal && openUrl === project.url);
+                const openUrl = project ? projectHref(project) : selected.url;
+                const sameTab = Boolean(openUrl && !openUrl.startsWith("http"));
                 return (
                   <>
                     {project && (
@@ -162,7 +164,7 @@ export function Overlay({
                         Open project
                       </a>
                     )}
-                    {project?.internal && project.liveUrl && project.url !== openUrl && (
+                    {project?.internal && project.url !== openUrl && (
                       <a href={project.url}>Case study</a>
                     )}
                   </>

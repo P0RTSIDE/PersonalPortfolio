@@ -1,4 +1,4 @@
-import type { Project } from "../projects";
+import { projectHref, projectHrefIsExternal, type Project } from "../projects";
 import { ProjectPreview } from "./previews";
 
 function Arrow() {
@@ -16,7 +16,13 @@ function Arrow() {
 }
 
 export function ProjectCard({ project }: { project: Project }) {
-  const linkLabel = project.internal ? "Case study" : "Live app";
+  const href = projectHref(project);
+  const external = projectHrefIsExternal(project);
+  const linkLabel = project.internal
+    ? "Case study"
+    : project.liveUrl || project.url.startsWith("http")
+      ? "Live app"
+      : "GitHub";
 
   return (
     <article className="project">
@@ -25,19 +31,29 @@ export function ProjectCard({ project }: { project: Project }) {
       </div>
       <div className="project-body">
         <header>
-          <h3>{project.title}</h3>
+          <h3>
+            <a
+              href={href}
+              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
+              {project.title}
+            </a>
+          </h3>
           <p className="project-sub">{project.subtitle}</p>
         </header>
         <p className="project-desc">{project.description}</p>
         <div className="project-links">
-          {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-              Live app
+          {project.internal && (
+            <a
+              href={href}
+              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
+              {project.liveUrl ? "Live app" : "GitHub"}
               <Arrow />
             </a>
           )}
           <a
-            href={project.url}
+            href={project.internal ? project.url : href}
             {...(project.internal
               ? {}
               : { target: "_blank", rel: "noopener noreferrer" })}
