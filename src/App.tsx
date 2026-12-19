@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState } from "react";
+import { ChoiceBackdrop } from "./ChoiceBackdrop";
 import { Portfolio } from "./Portfolio";
 
 const RoomScene = lazy(() => import("./room/Scene").then((mod) => ({ default: mod.RoomScene })));
@@ -21,20 +22,23 @@ export function App() {
   }
 
   return (
-    <main className="view-choice">
-      <p className="view-kicker">Hello, I&apos;m</p>
-      <h1>Sol Abrian.</h1>
-      <p>Do you want the professional view or the fun view?</p>
-      <div className="view-choice-actions">
-        <button type="button" onClick={() => setView("professional")}>
-          Professional
-          <span>Project list</span>
-        </button>
-        <button type="button" onClick={() => setView("fun")}>
-          Fun
-          <span>The bedroom</span>
-        </button>
-      </div>
-    </main>
+    <div className="view-choice-shell">
+      <ChoiceBackdrop />
+      <main className="view-choice">
+        <p className="view-kicker">Hello, I&apos;m</p>
+        <h1>Sol Abrian.</h1>
+        <p>Do you want the professional view or the fun view?</p>
+        <div className="view-choice-actions">
+          <button type="button" onClick={() => setView("professional")}>
+            Professional
+            <span>Project list</span>
+          </button>
+          <button type="button" onClick={() => setView("fun")}>
+            Fun
+            <span>The bedroom</span>
+          </button>
+        </div>
+      </main>
+    </div>
   );
 }
