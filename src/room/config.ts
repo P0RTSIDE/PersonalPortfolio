@@ -131,7 +131,7 @@ export const HOTSPOTS: Hotspot[] = [
     id: "ejscreen",
     label: "EJScreen Rebuilt in SQL",
     meshNames: ["Cube070", "Cube070_1"],
-    url: "https://github.com/P0RTSIDE/ejscreen-sql",
+    url: "https://ejscreen-k0nyiyamz-p0rtsides-projects.vercel.app/",
     description:
       "Independent SQL rebuild of EPA EJScreen 2.3 indexes and indicators from archived public tables."
   },

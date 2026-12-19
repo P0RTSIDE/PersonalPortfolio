@@ -20,18 +20,6 @@ export interface Project {
   internal?: boolean;
   /** Optional live app URL when the main url is a case study. */
   liveUrl?: string;
-  /** Public GitHub repository, used when no live website exists. */
-  githubUrl: string;
-}
-
-export function projectHref(project: Project): string {
-  if (project.liveUrl) return project.liveUrl;
-  if (project.url.startsWith("http")) return project.url;
-  return project.githubUrl;
-}
-
-export function projectHrefIsExternal(project: Project): boolean {
-  return projectHref(project).startsWith("http");
 }
 
 export const projects: Project[] = [
@@ -43,7 +31,7 @@ export const projects: Project[] = [
     url: "/ejscreen",
     preview: "ejscreen",
     internal: true,
-    githubUrl: "https://github.com/P0RTSIDE/ejscreen-sql"
+    liveUrl: "https://ejscreen-k0nyiyamz-p0rtsides-projects.vercel.app/"
   },
   {
     title: "Forest Clearing & Permit Map",
@@ -52,8 +40,7 @@ export const projects: Project[] = [
       "Detects vegetation loss in southern Pará via Sentinel-2 change detection (2019 vs 2023), then cross-references cleared patches against ANM SIGMINE mining permits. NDVI baseline live on the map; Siamese U-Net planned. A public-data flagging tool.",
     url: "https://illegal-deforestation-detector.vercel.app/",
     preview: "deforestation",
-    image: "/projects/deforestation.png",
-    githubUrl: "https://github.com/P0RTSIDE/Illegal-Deforestation-Detector"
+    image: "/projects/deforestation.png"
   },
   {
     title: "FILERANK",
@@ -62,8 +49,7 @@ export const projects: Project[] = [
       "Ranks small and micro-cap companies by verifiable fundamentals from SEC filings. Revenue, cash runway, and commercial evidence drive the score. Informational research ranking.",
     url: "https://penny-stock-tracker.vercel.app/",
     preview: "filerrank",
-    image: "/projects/filerrank.png",
-    githubUrl: "https://github.com/P0RTSIDE/penny-stock-tracker"
+    image: "/projects/filerrank.png"
   },
   {
     title: "Ripple",
@@ -72,8 +58,7 @@ export const projects: Project[] = [
       "Interactive pond with fish, food, tools, and procedural sound tied to water ripples. Switch to rain-on-glass mode for a built-in rhythm studio with saveable loops that play quietly under the pond.",
     url: "https://ripplefish.xyz/",
     preview: "ripple",
-    image: "/projects/ripple.png",
-    githubUrl: "https://github.com/P0RTSIDE/Ripple"
+    image: "/projects/ripple.png"
   },
   {
     title: "Congressional Stock-Legislation Timing",
@@ -82,8 +67,7 @@ export const projects: Project[] = [
       "Maps congressional stock disclosures to legislation votes. Surfaces timing signals when members trade tickers linked to a bill before the roll call, with party-split stats and bill-to-sector mapping. The dashboard reports timing overlaps.",
     url: "https://congressional-stock-purchase-tracke.vercel.app/",
     preview: "congress",
-    image: "/projects/congress.png",
-    githubUrl: "https://github.com/P0RTSIDE/congressional-stock-purchase-tracker"
+    image: "/projects/congress.png"
   },
   {
     title: "Globe of Earthquakes",
@@ -92,8 +76,7 @@ export const projects: Project[] = [
       "USGS earthquake data on a 3D globe. Spike height shows frequency; color shows average magnitude.",
     url: "https://globe-of-earthquakes.vercel.app/",
     preview: "globe",
-    image: "/projects/globe.png",
-    githubUrl: "https://github.com/P0RTSIDE/Globe-of-Earthquakes"
+    image: "/projects/globe.png"
   },
   {
     title: "Blindspot Tracker",
@@ -102,8 +85,7 @@ export const projects: Project[] = [
       "Per-article political bias analysis from the text itself, framing, sources, and coverage gaps over time.",
     url: "https://political-bias-analysis.vercel.app/analyze",
     preview: "blindspot",
-    image: "/projects/blindspot.png",
-    githubUrl: "https://github.com/P0RTSIDE/PoliticalBiasAnalysis"
+    image: "/projects/blindspot.png"
   },
   {
     title: "Toes Down",
@@ -111,8 +93,7 @@ export const projects: Project[] = [
     description: "Web version of Heads Up focused on active recall, custom study packs, and a minimalist UI built for studying.",
     url: "https://toes-down-deployed.vercel.app/",
     preview: "toes-down",
-    image: "/projects/toes-down.png",
-    githubUrl: "https://github.com/P0RTSIDE/toes-down-deployed"
+    image: "/projects/toes-down.png"
   },
   {
     title: "THRONE",
@@ -121,8 +102,7 @@ export const projects: Project[] = [
       "A biblically accurate angel ARG web game. Drag the text to move through it.",
     url: "https://throne-delta.vercel.app/",
     preview: "throne",
-    image: "/projects/throne.png",
-    githubUrl: "https://github.com/P0RTSIDE/THRONE"
+    image: "/projects/throne.png"
   }
 ];
 

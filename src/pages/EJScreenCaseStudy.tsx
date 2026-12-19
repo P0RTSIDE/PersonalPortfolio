@@ -76,11 +76,11 @@ export function EJScreenCaseStudy() {
           </p>
           <div className="project-links case-links">
             <a
-              href="https://github.com/P0RTSIDE/ejscreen-sql"
+              href="https://ejscreen-k0nyiyamz-p0rtsides-projects.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
             >
-              GitHub
+              Open the SQL app
               <Arrow />
             </a>
           </div>
