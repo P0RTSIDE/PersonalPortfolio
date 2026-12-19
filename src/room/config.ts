@@ -117,7 +117,7 @@ export const HOTSPOTS: Hotspot[] = [
     label: "FILERANK",
     meshNames: ["Plane006", "Plane006_1"],
     url: "https://penny-stock-tracker.vercel.app/",
-    description: "Ranks small companies from SEC filings. Research only, not financial advice."
+    description: "Ranks small companies from SEC filings. Research ranking."
   },
   {
     id: "forest",
@@ -133,7 +133,7 @@ export const HOTSPOTS: Hotspot[] = [
     meshNames: ["Cube070", "Cube070_1"],
     url: "https://ejscreen-k0nyiyamz-p0rtsides-projects.vercel.app/",
     description:
-      "Independent SQL rebuild of EPA EJScreen 2.3 indexes and indicators from archived public tables. Not affiliated with EPA."
+      "Independent SQL rebuild of EPA EJScreen 2.3 indexes and indicators from archived public tables."
   },
   {
     id: "ripple",
@@ -148,7 +148,7 @@ export const HOTSPOTS: Hotspot[] = [
     label: "Congressional Stock-Legislation Timing",
     meshNames: ["Cube011", "Cube011_1", "Cube011_2"],
     url: "https://congressional-stock-purchase-tracke.vercel.app/",
-    description: "Timing overlaps between stock disclosures and votes. Not proof of insider trading."
+    description: "Timing overlaps between stock disclosures and votes."
   },
   {
     id: "blindspot",

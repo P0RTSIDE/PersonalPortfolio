@@ -43,7 +43,7 @@ export function CongressPreview() {
         <li><span className="cg-swatch cg-swatch--sell" /> Sales</li>
         <li><span className="cg-swatch cg-swatch--large" /> $50k+</li>
       </ul>
-      <p className="cg-note">Timing overlaps only. Not proof of insider trading.</p>
+      <p className="cg-note">Timing overlaps between trades and votes.</p>
     </div>
   );
 }

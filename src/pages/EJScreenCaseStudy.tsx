@@ -44,7 +44,7 @@ const GAPS = [
   },
   {
     title: "Traffic, Superfund, wastewater, diesel",
-    body: "Miss the 99 percent absolute-difference bar. They were scored from public files and kept where the scale matched, not as bit-identical rebuilds."
+    body: "Miss the 99 percent absolute-difference bar. They were scored from public files and kept where the scale matched."
   }
 ];
 
@@ -89,10 +89,9 @@ export function EJScreenCaseStudy() {
         <aside className="disclaimer-banner" role="note">
           <p className="disclaimer-label">Independent work</p>
           <p>
-            This project is not affiliated with the U.S. Environmental Protection Agency. It is not
-            an official EPA product, dataset, or map. Formulas follow the published EJScreen
-            Technical Documentation for Version 2.3 (July 31, 2024). Reference tables are the
-            Harvard Dataverse archive of that release (DOI 10.7910/DVN/RLR5AX).
+            Independent reconstruction of EPA EJScreen version 2.3. Formulas follow the published
+            EJScreen Technical Documentation for Version 2.3 (July 31, 2024). Reference tables are
+            the Harvard Dataverse archive of that release (DOI 10.7910/DVN/RLR5AX).
           </p>
         </aside>
 
@@ -147,7 +146,7 @@ export function EJScreenCaseStudy() {
           <p>
             Full methodology, assumption log, and validation tables live with the reconstruction
             workspace (methodology, assumptions, validation report, and data sources). Those paths
-            are local project docs, not public portfolio URLs, unless separately hosted.
+            are local project docs. They are hosted separately when a public URL exists.
           </p>
           <ul className="case-links">
             <li>
@@ -176,7 +175,7 @@ export function EJScreenCaseStudy() {
         <footer className="case-footer">
           <p>SOL ABRIAN &copy;{new Date().getFullYear()}</p>
           <p className="footer-credit">
-            Independent reconstruction. Not affiliated with EPA.
+            Independent reconstruction.
           </p>
         </footer>
       </main>

@@ -27,7 +27,7 @@ export const projects: Project[] = [
     title: "EJScreen Rebuilt in SQL",
     subtitle: "Environmental justice data reconstruction",
     description:
-      "Independent SQL rebuild of EPA EJScreen 2.3 indexes, percentiles, and indicators from archived public tables. Matches Tier 1 indexes, ACS demographics, lead paint, ozone, NO2, PM2.5, toxic air, and UST. Remaining vintage gaps are disclosed on the case study. Not affiliated with EPA.",
+      "Independent SQL rebuild of EPA EJScreen 2.3 indexes, percentiles, and indicators from archived public tables. Matches Tier 1 indexes, ACS demographics, lead paint, ozone, NO2, PM2.5, toxic air, and UST. Remaining vintage gaps are disclosed on the case study.",
     url: "/ejscreen",
     preview: "ejscreen",
     internal: true,
@@ -37,7 +37,7 @@ export const projects: Project[] = [
     title: "Forest Clearing & Permit Map",
     subtitle: "Environmental geospatial analysis",
     description:
-      "Detects vegetation loss in southern Pará via Sentinel-2 change detection (2019 vs 2023), then cross-references cleared patches against ANM SIGMINE mining permits. NDVI baseline live on the map; Siamese U-Net planned. A public-data flagging tool, not a legal determination.",
+      "Detects vegetation loss in southern Pará via Sentinel-2 change detection (2019 vs 2023), then cross-references cleared patches against ANM SIGMINE mining permits. NDVI baseline live on the map; Siamese U-Net planned. A public-data flagging tool.",
     url: "https://illegal-deforestation-detector.vercel.app/",
     preview: "deforestation",
     image: "/projects/deforestation.png"
@@ -46,7 +46,7 @@ export const projects: Project[] = [
     title: "FILERANK",
     subtitle: "SEC fundamentals research",
     description:
-      "Ranks small and micro-cap companies by verifiable fundamentals from SEC filings. Revenue, cash runway, and commercial evidence drive the score, not social buzz. Informational research only, not financial advice.",
+      "Ranks small and micro-cap companies by verifiable fundamentals from SEC filings. Revenue, cash runway, and commercial evidence drive the score. Informational research ranking.",
     url: "https://penny-stock-tracker.vercel.app/",
     preview: "filerrank",
     image: "/projects/filerrank.png"
@@ -64,7 +64,7 @@ export const projects: Project[] = [
     title: "Congressional Stock-Legislation Timing",
     subtitle: "Government transparency tool",
     description:
-      "Maps congressional stock disclosures to legislation votes. Surfaces timing signals when members trade tickers linked to a bill before the roll call, with party-split stats and bill-to-sector mapping. Timing overlaps only, not proof of insider trading.",
+      "Maps congressional stock disclosures to legislation votes. Surfaces timing signals when members trade tickers linked to a bill before the roll call, with party-split stats and bill-to-sector mapping. The dashboard reports timing overlaps.",
     url: "https://congressional-stock-purchase-tracke.vercel.app/",
     preview: "congress",
     image: "/projects/congress.png"

@@ -21,7 +21,7 @@ export function EJScreenPreview() {
     <div className="preview preview--ejscreen">
       <p className="ej-kicker">SQL reconstruction</p>
       <p className="ej-brand">EJScreen 2.3</p>
-      <p className="ej-tagline">Independent rebuild. Not affiliated with EPA.</p>
+      <p className="ej-tagline">Independent SQL rebuild.</p>
       <div className="ej-table" role="presentation">
         <div className="ej-head">
           <span>Family</span>

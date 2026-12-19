@@ -23,7 +23,7 @@ export function BlindspotPreview() {
         <span className="bt-brand">Blindspot</span>
       </div>
       <p className="bt-kicker">Article bias analyzer</p>
-      <p className="bt-headline">Per-article bias — not just the publication.</p>
+      <p className="bt-headline">Per-article bias from the text itself.</p>
       <div className="bt-input">
         <span className="bt-tab bt-tab--on">From URL</span>
         <span className="bt-tab">Paste text</span>

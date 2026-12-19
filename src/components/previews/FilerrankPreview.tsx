@@ -36,7 +36,7 @@ export function FilerrankPreview() {
           </div>
         ))}
       </div>
-      <p className="fr-note">Research only. Not financial advice.</p>
+      <p className="fr-note">Research ranking from SEC filings.</p>
     </div>
   );
 }
