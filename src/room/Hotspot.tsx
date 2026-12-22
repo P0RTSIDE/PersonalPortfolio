@@ -11,11 +11,12 @@ interface Props {
   revision: number;
   selected: boolean;
   ambient: boolean;
+  highlight: boolean;
   onSelect: (hotspot: HotspotConfig, point: Vector3) => void;
   onPlace?: (point: Vector3) => void;
 }
 
-export function Hotspot({ hotspot, root, revision, selected, ambient, onSelect, onPlace }: Props) {
+export function Hotspot({ hotspot, root, revision, selected, ambient, highlight, onSelect, onPlace }: Props) {
   const group = useRef<Group>(null);
   const onPlaceRef = useRef(onPlace);
   onPlaceRef.current = onPlace;
@@ -24,6 +25,7 @@ export function Hotspot({ hotspot, root, revision, selected, ambient, onSelect, 
   const reduceMotion = useRef(false);
   const scale = useRef(new Vector3(1, 1, 1));
   const glow = useRef(new Color("#ffd7a1"));
+  const highlightGlow = useRef(new Color("#ffe14a"));
 
   useLayoutEffect(() => {
     reduceMotion.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -89,9 +91,13 @@ export function Hotspot({ hotspot, root, revision, selected, ambient, onSelect, 
   useFrame(({ clock }) => {
     const holder = group.current;
     if (!holder) return;
-    const pulse =
-      !ambient || reduceMotion.current || hovered || selected ? 0 : Math.sin(clock.elapsedTime * 2.2) * 0.018;
-    const target = (hovered || selected ? 1.045 : 1) + pulse;
+    const wave =
+      highlight && !reduceMotion.current
+        ? Math.sin(clock.elapsedTime * 2.4 + hotspot.id.length) * 0.028
+        : !ambient || reduceMotion.current || hovered || selected
+          ? 0
+          : Math.sin(clock.elapsedTime * 2.2) * 0.018;
+    const target = (hovered || selected ? 1.045 : 1) + wave;
     scale.current.set(target, target, target);
     holder.scale.lerp(scale.current, 0.14);
 
@@ -107,11 +113,13 @@ export function Hotspot({ hotspot, root, revision, selected, ambient, onSelect, 
           standard.userData.baseEmissiveColor = standard.emissive.clone();
         }
         const resting = standard.userData.baseEmissive as number;
-        const nextIntensity = hovered || selected ? Math.max(resting, 0.65) : resting;
+        const glowOn = highlight || hovered || selected;
+        const nextIntensity = glowOn ? Math.max(resting, highlight ? 0.95 : 0.65) : resting;
         standard.emissiveIntensity += (nextIntensity - standard.emissiveIntensity) * 0.16;
         const baseColor = standard.userData.baseEmissiveColor as Color | undefined;
         if (!baseColor) continue;
-        if (hovered || selected) standard.emissive.lerp(glow.current, 0.18);
+        if (highlight) standard.emissive.lerp(highlightGlow.current, 0.2);
+        else if (hovered || selected) standard.emissive.lerp(glow.current, 0.18);
         else standard.emissive.lerp(baseColor, 0.16);
       }
     });

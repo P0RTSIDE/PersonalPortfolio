@@ -1560,6 +1560,8 @@ footer p {
 }
 
 .room-list-toggle,
+.room-ambient-toggle,
+.room-highlight-toggle,
 .room-card-close,
 .room-list button,
 .room-card a,
@@ -1571,7 +1573,8 @@ footer p {
 }
 
 .room-list-toggle,
-.room-ambient-toggle {
+.room-ambient-toggle,
+.room-highlight-toggle {
   position: absolute;
   bottom: 1.25rem;
   z-index: 8;
@@ -1589,6 +1592,16 @@ footer p {
 
 .room-ambient-toggle {
   right: 1.5rem;
+}
+
+.room-highlight-toggle {
+  right: 1.5rem;
+  bottom: 4.15rem;
+}
+
+.room-highlight-toggle[aria-pressed="true"] {
+  border-color: #ffe14a;
+  color: #ffe14a;
 }
 
 .room-ambient-toggle:disabled {

@@ -184,7 +184,7 @@ export const HOTSPOTS: Hotspot[] = [
     meshNames: ["matress"],
     url: "",
     description:
-      "I build interactive web tools that turn complex data into something you can actually use, from disaster visualizations to media analysis."
+      "I build interactive web tools that turn complex data into something you can actually use, from disaster visualizations to media analysis. In my free time I like to box, listen to Bill Evans, and rollerblade. Avid enjoyer of Indie films and roguelike games."
   }
 ];
 

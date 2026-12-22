@@ -53,6 +53,7 @@ export function RoomScene({ onSwitch }: { onSwitch: () => void }) {
   const [webglFailed, setWebglFailed] = useState(() => !supportsWebGL());
   const [started, setStarted] = useState(false);
   const [ambientOn, setAmbientOn] = useState(true);
+  const [highlightOn, setHighlightOn] = useState(false);
   const [pageVisible, setPageVisible] = useState(() => !document.hidden);
   const [reducedMotion, setReducedMotion] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -140,6 +141,7 @@ export function RoomScene({ onSwitch }: { onSwitch: () => void }) {
                     revision={0}
                     selected={selected?.id === hotspot.id}
                     ambient={ambient}
+                    highlight={highlightOn}
                     onSelect={select}
                     onPlace={(point) => places.current.set(hotspot.id, point)}
                   />
@@ -169,6 +171,16 @@ export function RoomScene({ onSwitch }: { onSwitch: () => void }) {
       <button type="button" className="view-switch view-switch--room" onClick={onSwitch}>
         Switch view
       </button>
+      {!webglFailed && (
+        <button
+          type="button"
+          className="room-highlight-toggle"
+          aria-pressed={highlightOn}
+          onClick={() => setHighlightOn((on) => !on)}
+        >
+          {highlightOn ? "Hide highlights" : "Highlight interactables"}
+        </button>
+      )}
       {!webglFailed && (
         <button
           type="button"

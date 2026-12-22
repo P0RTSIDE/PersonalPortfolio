@@ -70,7 +70,8 @@ export function Portfolio({ onSwitch }: { onSwitch: () => void }) {
             I&apos;m a developer focused on turning complex data into clear, usable experiences
             from 3D visualizations of natural disasters to article by article political bias analysis. I am passionate about
             projects pertaining to environmental conservation/safety and media bias, however I am eager to apply
-            myself to any project I perceive to be ethical and beneficial to my community.
+            myself to any project I perceive to be ethical and beneficial to my community. In my free time I like to box, 
+            listen to Bill Evans, and rollerblade. Avid enjoyer of Indie films and roguelike games.
           </p>
           <ul className="skills">
             {skills.map((skill) => (
