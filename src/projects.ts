@@ -46,7 +46,7 @@ export const projects: Project[] = [
     title: "FILERANK",
     subtitle: "SEC fundamentals research",
     description:
-      "Ranks small and micro-cap companies by verifiable fundamentals from SEC filings. Revenue, cash runway, and commercial evidence drive the score. Informational research ranking.",
+      "Ranks small and micro-cap companies by verifiable fundamentals from SEC filings. Revenue, cash runway, and commercial evidence drive the score.",
     url: "https://penny-stock-tracker.vercel.app/",
     preview: "filerrank",
     image: "/projects/filerrank.png"
